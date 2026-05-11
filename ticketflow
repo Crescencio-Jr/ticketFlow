@@ -1,0 +1,228 @@
+import React from "react";
+import { motion } from "framer-motion";
+import {
+  Headphones,
+  MessageSquare,
+  BarChart3,
+  Printer,
+  ShieldCheck,
+  Send,
+  FileText,
+  Globe,
+  Monitor,
+  Server,
+  Settings,
+  CheckCircle2,
+  Clock,
+  Users,
+  Lock,
+} from "lucide-react";
+
+const features = [
+  { icon: Headphones, title: "Suporte rápido", text: "Atendimento organizado para sua equipe e clientes." },
+  { icon: MessageSquare, title: "Tempo real", text: "Acompanhe cada chamado do início ao fim." },
+  { icon: BarChart3, title: "Gestão inteligente", text: "Indicadores claros para tomada de decisão." },
+  { icon: Printer, title: "Impressoras", text: "Controle chamados de impressão e manutenção." },
+  { icon: ShieldCheck, title: "Segurança", text: "Processos confiáveis e dados centralizados." },
+];
+
+const cards = [
+  { icon: FileText, title: "Abertura de chamados", text: "Crie, categorize e acompanhe solicitações com praticidade." },
+  { icon: Monitor, title: "Ativos de TI", text: "Organize computadores, notebooks, periféricos e equipamentos." },
+  { icon: Printer, title: "Controle de impressoras", text: "Registre falhas, manutenções, toner e suporte técnico." },
+  { icon: Clock, title: "SLA e prazos", text: "Visualize prioridades e tempos de atendimento." },
+  { icon: BarChart3, title: "Dashboard analítico", text: "Tenha visão clara sobre chamados, status e produtividade." },
+  { icon: Lock, title: "Ambiente seguro", text: "Centralização com foco em controle e confiabilidade." },
+];
+
+const tickets = [
+  ["Impressora não está imprimindo", "Em andamento", "Hoje, 09:23"],
+  ["Erro no acesso ao sistema", "Aguardando usuário", "Hoje, 09:15"],
+  ["Troca de toner - Impressora 02", "Concluído", "Hoje, 08:42"],
+  ["Instalação de software", "Em andamento", "Hoje, 08:30"],
+  ["Equipamento não liga", "Aguardando peça", "Hoje, 08:12"],
+];
+
+export default function TicketFlowSite() {
+  return (
+    <main className="min-h-screen bg-[#050816] text-white overflow-hidden font-sans">
+      <div className="fixed inset-0 pointer-events-none">
+        <div className="absolute -top-32 -right-32 w-[600px] h-[600px] bg-blue-600/20 rounded-full blur-3xl" />
+        <div className="absolute top-72 -left-40 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-3xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,128,255,0.22),transparent_35%),linear-gradient(120deg,transparent,rgba(0,94,255,0.08),transparent)]" />
+      </div>
+
+      <header className="relative z-10 border-b border-white/10 backdrop-blur-xl bg-[#050816]/70">
+        <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-700 flex items-center justify-center shadow-lg shadow-blue-500/30">
+              <span className="font-black text-2xl italic">TF</span>
+            </div>
+            <div>
+              <h1 className="text-2xl font-black tracking-tight">Ticket<span className="text-blue-500">Flow</span></h1>
+              <p className="text-xs text-blue-300">Seu suporte em movimento.</p>
+            </div>
+          </div>
+
+          <nav className="hidden md:flex items-center gap-8 text-sm text-white/80">
+            <a href="#inicio" className="hover:text-blue-400">Início</a>
+            <a href="#solucoes" className="hover:text-blue-400">Soluções</a>
+            <a href="#recursos" className="hover:text-blue-400">Recursos</a>
+            <a href="#como-funciona" className="hover:text-blue-400">Como funciona</a>
+            <a href="#contato" className="hover:text-blue-400">Contato</a>
+          </nav>
+
+          <a href="#contato" className="hidden sm:inline-flex bg-blue-600 hover:bg-blue-500 px-5 py-3 rounded-xl font-semibold shadow-lg shadow-blue-600/25 transition">
+            Abrir chamado
+          </a>
+        </div>
+      </header>
+
+      <section id="inicio" className="relative z-10 max-w-7xl mx-auto px-6 pt-20 pb-16 grid lg:grid-cols-2 gap-14 items-center">
+        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-blue-400/30 bg-blue-500/10 text-blue-200 text-sm mb-8">
+            <CheckCircle2 size={16} /> Plataforma para suporte técnico e TI
+          </div>
+
+          <h2 className="text-5xl md:text-7xl font-black leading-tight tracking-tight">
+            Seu suporte, <span className="text-blue-500">em movimento.</span>
+          </h2>
+
+          <p className="mt-7 text-lg md:text-xl text-white/75 max-w-xl leading-relaxed">
+            O TicketFlow é a plataforma completa para abertura, acompanhamento e gestão de chamados de TI, impressoras, ativos e suporte técnico.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 mt-9">
+            <a href="#contato" className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 px-7 py-4 rounded-xl font-bold shadow-xl shadow-blue-600/25 transition">
+              <Send size={20} /> Abrir chamado
+            </a>
+            <a href="#recursos" className="inline-flex items-center justify-center gap-2 border border-white/25 hover:border-blue-400 px-7 py-4 rounded-xl font-bold bg-white/5 transition">
+              <FileText size={20} /> Acompanhar chamado
+            </a>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-5 mt-12">
+            {features.map((item) => (
+              <div key={item.title} className="text-center md:text-left">
+                <item.icon className="text-blue-400 mx-auto md:mx-0 mb-3" size={30} />
+                <p className="text-sm text-white/80">{item.title}</p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.2 }} className="relative">
+          <div className="absolute inset-0 bg-blue-600/20 blur-3xl rounded-full" />
+          <div className="relative rounded-[2rem] border border-white/10 bg-white/5 p-4 shadow-2xl shadow-blue-900/40 backdrop-blur-xl">
+            <div className="rounded-[1.4rem] bg-[#071124] border border-blue-400/20 overflow-hidden">
+              <div className="flex items-center justify-between p-5 border-b border-white/10">
+                <div className="font-black">Ticket<span className="text-blue-500">Flow</span></div>
+                <div className="text-xs text-white/50">Dashboard</div>
+              </div>
+
+              <div className="p-6">
+                <h3 className="text-2xl font-bold">Olá, equipe!</h3>
+                <p className="text-sm text-white/50 mb-6">Acompanhe seus chamados e mantenha tudo em movimento.</p>
+
+                <div className="grid grid-cols-4 gap-3 mb-6">
+                  {[['Novos', '24', 'text-cyan-300'], ['Em andamento', '18', 'text-white'], ['Aguardando', '12', 'text-yellow-400'], ['Concluídos', '153', 'text-emerald-400']].map(([label, value, color]) => (
+                    <div key={label} className="rounded-2xl bg-white/5 border border-white/10 p-4">
+                      <p className="text-xs text-white/50">{label}</p>
+                      <p className={`text-3xl font-black ${color}`}>{value}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="rounded-2xl bg-white/5 border border-white/10 overflow-hidden">
+                  {tickets.map(([name, status, time], index) => (
+                    <div key={name} className={`grid grid-cols-3 gap-3 p-4 text-sm ${index !== tickets.length - 1 ? 'border-b border-white/10' : ''}`}>
+                      <span className="text-white/85">{name}</span>
+                      <span className="text-blue-300">{status}</span>
+                      <span className="text-white/45 text-right">{time}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
+      <section id="solucoes" className="relative z-10 max-w-7xl mx-auto px-6 py-20">
+        <div className="rounded-[2rem] border border-blue-400/20 bg-white/[0.04] p-8 md:p-12 backdrop-blur-xl shadow-2xl shadow-blue-900/20">
+          <div className="grid lg:grid-cols-3 gap-10 items-center">
+            <div className="lg:col-span-2">
+              <h2 className="text-4xl md:text-5xl font-black mb-5">Centralize, organize e resolva.</h2>
+              <p className="text-white/70 text-lg max-w-3xl leading-relaxed">
+                Mais agilidade, mais controle e mais produtividade para sua equipe de TI. Tenha todos os chamados, ativos, impressoras e solicitações em um único ambiente.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              {[Monitor, Printer, Server, Settings].map((Icon, i) => (
+                <div key={i} className="rounded-2xl bg-blue-500/10 border border-blue-400/20 p-6 flex items-center justify-center">
+                  <Icon size={42} className="text-blue-400" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="recursos" className="relative z-10 max-w-7xl mx-auto px-6 py-16">
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <h2 className="text-4xl md:text-5xl font-black">Recursos para uma operação mais eficiente</h2>
+          <p className="text-white/65 mt-5 text-lg">Tudo que sua empresa precisa para transformar o suporte em um processo simples, rastreável e inteligente.</p>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {cards.map((card) => (
+            <motion.div whileHover={{ y: -6 }} key={card.title} className="rounded-3xl border border-white/10 bg-white/[0.04] p-7 hover:border-blue-400/40 hover:bg-blue-500/[0.08] transition shadow-xl shadow-black/20">
+              <card.icon className="text-blue-400 mb-5" size={38} />
+              <h3 className="text-xl font-bold mb-3">{card.title}</h3>
+              <p className="text-white/60 leading-relaxed">{card.text}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      <section id="como-funciona" className="relative z-10 max-w-7xl mx-auto px-6 py-20">
+        <div className="grid md:grid-cols-3 gap-6">
+          {[
+            ["01", "Abra o chamado", "O usuário registra a solicitação de forma simples e rápida."],
+            ["02", "Acompanhe o fluxo", "A equipe técnica recebe, classifica e atualiza o atendimento."],
+            ["03", "Resolva com controle", "Tudo fica documentado com histórico, prazo e status."],
+          ].map(([step, title, text]) => (
+            <div key={step} className="rounded-3xl bg-gradient-to-br from-blue-600/20 to-white/[0.03] border border-blue-400/20 p-8">
+              <span className="text-blue-400 font-black text-5xl">{step}</span>
+              <h3 className="text-2xl font-bold mt-6 mb-3">{title}</h3>
+              <p className="text-white/65">{text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="contato" className="relative z-10 max-w-7xl mx-auto px-6 py-20">
+        <div className="rounded-[2rem] bg-gradient-to-br from-blue-700/25 to-[#071124] border border-blue-400/20 p-10 md:p-14 text-center shadow-2xl shadow-blue-900/30">
+          <Globe className="text-blue-400 mx-auto mb-6" size={54} />
+          <h2 className="text-4xl md:text-5xl font-black mb-4">Acesse nosso site</h2>
+          <p className="text-2xl md:text-3xl font-bold text-white mb-8">www.souticketflow.com.br</p>
+          <a href="https://www.souticketflow.com.br" target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 px-8 py-4 rounded-xl font-bold shadow-xl shadow-blue-600/25 transition">
+            Solicitar demonstração
+          </a>
+        </div>
+      </section>
+
+      <footer className="relative z-10 border-t border-white/10 py-10">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between gap-6 items-center text-white/60 text-sm">
+          <div>
+            <strong className="text-white">Ticket<span className="text-blue-500">Flow</span></strong> — Seu suporte em movimento.
+          </div>
+          <div className="flex gap-6">
+            <a href="#" className="hover:text-blue-400">Política de Privacidade</a>
+            <a href="#" className="hover:text-blue-400">Termos de Uso</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+  );
+}
